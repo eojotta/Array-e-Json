@@ -105,9 +105,90 @@ const manipularDados = function(){
         listaDeFornecedores.push('Luiz')
        //Adicionando de forma individual
         listaDeFornecedores.push('Hugo', 'Maria', 'José', 'André')
-        console.log(listaDeFornecedores)
-        
+      
+        console.table(listaDeFornecedores)
+      
+        //Permite adicionar novos elementos no ARRAY, sempre no INICIO
+       //Após adicionar, ele irá reorganiza todos os outros itens
+        listaDeFornecedores.unshift('Luciano')
+        console.table(listaDeFornecedores)
+      
+        //Permite adicionar um novo elemento em uma determinada posição do ARRAY
+                                // splice ( indice, qtdeDeElementos, 'Novo conteúdo')
+        listaDeFornecedores.splice(3,0,'Bernardo')
+        console.table(listaDeFornecedores)
+       
+        //Permite remover um determinado conteúdo com base no índice do elemento do ARRAY
+                                 //splice(indice, qtde de elementos a ser removido) 
+        listaDeFornecedores.splice(6,1)
+        console.table(listaDeFornecedores)
+
+        //Permite remover o último elemento do ARRAY
+        listaDeFornecedores.pop()
+        console.table(listaDeFornecedores)
+
+        //Permite remover o primeiro elemento do ARRAY
+        //Após remover, ele irá reorganizar todos os elementos
+        listaDeFornecedores.shift()
+        console.table(listaDeFornecedores)
 }
 
-manipularDados()
+
+/*  Testando através do While
+
+
+function removerItem (nomeAluno){
+   
+    nomeAluno = 'Maria'
+    let cont = 0
+    let qtd = listaDeAlunos.length
+    while(cont < qtd){
+        if(nomeAluno == listaDeAlunos[cont]){
+            listaDeAlunos.splice(cont,1)
+       
+      }
+      cont++
+    } 
+   
+}
+
+
+
+console.table(listaDeAlunos)
+removerItem()
+console.table(listaDeAlunos)
 //exibirDados()
+*/
+
+
+
+
+
+ //Testando através do ForIn
+const removerItem = function(nomeAluno){
+ 
+    
+    //IndexOF()  -> Retorna o indice referente ao conteúdo que está sendo pesquisado
+    
+    listaDeAlunos.splice(listaDeAlunos.indexOf(nomeAluno),1)
+    /*
+    for(cont in listaDeAlunos){
+        if(nomeAluno == listaDeAlunos[cont]){
+            listaDeAlunos.splice(cont,1)
+        }
+    }
+*/
+}
+
+const verificarItem = function(nomeAluno){
+    //verifica se o conteúdo existe dentro do ARRAY e retorna (true/false)
+    return listaDeAlunos.includes(nomeAluno)
+
+}
+
+
+console.log(verificarItem(''))
+
+// console.table(listaDeAlunos)
+// removerItem('Maria')
+// console.table(listaDeAlunos)
